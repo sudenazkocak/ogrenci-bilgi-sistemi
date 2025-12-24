@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dersler</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<h1>📚 Öğrencilere Ders ve Not Ekleme</h1>
+<hr>
+
+<!-- ========================= -->
+<!-- ÖĞRENCİLER ÜZERİNDEN DÖN -->
+<!-- ========================= -->
+<div th:each="ogrenci : ${ogrenciler}" class="card">
+
+    <h2>
+        <span th:text="${ogrenci.ad}"></span>
+        <span th:text="${ogrenci.soyad}"></span>
+        (
+        <span th:text="${ogrenci.bolum.ad}"></span>
+        )
+    </h2>
+
+    <!-- ========================= -->
+    <!-- DERS EKLE -->
+    <!-- ========================= -->
+    <form action="/ders-ekle" method="post" class="form-inline">
+
+        <input type="hidden" name="ogrenciId" th:value="${ogrenci.id}">
+
+        <select name="dersKodu" required>
+            <option value="">Ders Seç</option>
+            <option th:each="d : ${katalog}"
+                    th:value="${d.kod}"
+                    th:text="${d.ad + ' (' + d.kod + ')'}">
+            </option>
+        </select>
+
+        <button type="submit">Ders Ekle</button>
+    </form>
+
+    <!-- ========================= -->
+    <!-- DERS TABLOSU -->
+    <!-- ========================= -->
+    <table>
+        <thead>
+        <tr>
+            <th>Ders Adı</th>
+            <th>Ders Kodu</th>
+            <th>Kredi</th>
+            <th>Not</th>
+            <th>Not Ekle</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:if="${#lists.isEmpty(ogrenci.dersler)}">
+            <td colspan="5" style="text-align:center;">
+                Henüz ders eklenmedi
+            </td>
+        </tr>
+
+        <tr th:each="ders : ${ogrenci.dersler}">
+            <td th:text="${ders.ad}"></td>
+            <td th:text="${ders.kod}"></td>
+            <td th:text="${ders.kredi}"></td>
+
+            <td>
+                <span th:if="${ders.not == null}">Not girilmedi</span>
+                <span th:if="${ders.not != null}"
+                      th:text="${ders.not.ortalama}"></span>
+            </td>
+
+            <!-- ========================= -->
+            <!-- NOT EKLE -->
+            <!-- ========================= -->
+            <td>
+                <form action="/not-gir" method="post" class="form-inline">
+                    <input type="hidden" name="ogrenciId" th:value="${ogrenci.id}">
+                    <input type="hidden" name="dersKod" th:value="${ders.kod}">
+
+                    <input type="number" name="vize" placeholder="Vize" min="0" max="100" required>
+                    <input type="number" name="fin" placeholder="Final" min="0" max="100" required>
+
+                    <button type="submit">Kaydet</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <br>
+</div>
+
+<hr>
+<a href="/">⬅ Ana Sayfaya Dön</a>
+
+</body>
+</html>
+
+
+

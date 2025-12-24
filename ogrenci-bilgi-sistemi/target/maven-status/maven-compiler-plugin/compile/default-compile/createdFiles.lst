@@ -1,0 +1,16 @@
+com\ogrenci\ogrenci_bilgi_sistemi\model\DersKatalogu.class
+com\ogrenci\ogrenci_bilgi_sistemi\controller\OgrenciController.class
+com\ogrenci\ogrenci_bilgi_sistemi\model\Not.class
+com\ogrenci\ogrenci_bilgi_sistemi\service\DosyaService.class
+com\ogrenci\ogrenci_bilgi_sistemi\model\Ogretmen.class
+com\ogrenci\ogrenci_bilgi_sistemi\model\Ders.class
+com\ogrenci\ogrenci_bilgi_sistemi\service\DersService.class
+com\ogrenci\ogrenci_bilgi_sistemi\service\OgretmenService.class
+com\ogrenci\ogrenci_bilgi_sistemi\controller\DersController.class
+com\ogrenci\ogrenci_bilgi_sistemi\service\RaporService.class
+com\ogrenci\ogrenci_bilgi_sistemi\controller\OgretmenController.class
+com\ogrenci\ogrenci_bilgi_sistemi\service\OgrenciService.class
+com\ogrenci\ogrenci_bilgi_sistemi\model\Ogrenci.class
+com\ogrenci\ogrenci_bilgi_sistemi\OgrenciBilgiSistemiApplication.class
+com\ogrenci\ogrenci_bilgi_sistemi\model\Bolum.class
+com\ogrenci\ogrenci_bilgi_sistemi\controller\RaporController.class

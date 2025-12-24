@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapor</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>📊 Akademik Rapor</h1>
+
+<!-- ===================== -->
+<!-- ÖZET BİLGİLER -->
+<!-- ===================== -->
+<div class="card">
+    <p><strong>Toplam Öğrenci:</strong> <span th:text="${toplamOgrenci}">0</span></p>
+    <p><strong>Toplam Ders:</strong> <span th:text="${toplamDers}">0</span></p>
+    <p><strong>Geçen Öğrenci:</strong> <span th:text="${gecen}">0</span></p>
+    <p><strong>Kalan Öğrenci:</strong> <span th:text="${kalan}">0</span></p>
+    <p><strong>Geçme Oranı:</strong> <span th:text="${oran}">0</span>%</p>
+</div>
+<div class="card">
+    <table>
+        ...
+    </table>
+</div>
+
+
+<hr>
+
+<!-- ===================== -->
+<!-- DETAYLI RAPOR TABLO -->
+<!-- ===================== -->
+<h2>📋 Ders Bazlı Öğrenci Raporu</h2>
+
+<div class="card">
+    <table>
+        <tr>
+            <th>Öğrenci</th>
+            <th>Ders</th>
+            <th>Öğretmen</th>
+            <th>Ortalama</th>
+            <th>Durum</th>
+        </tr>
+
+        <tr th:each="r : ${detayliRapor}">
+            <td th:text="${r[0]}">Öğrenci</td>
+            <td th:text="${r[1]}">Ders</td>
+            <td th:text="${r[2]}">Öğretmen</td>
+            <td th:text="${r[3]}">0</td>
+            <td>
+                <span th:text="${r[4]}"
+                      th:class="${r[4] == 'GEÇTİ' ? 'basari' : 'basarisiz'}">
+                </span>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Eğer hiç veri yoksa -->
+    <p th:if="${#lists.isEmpty(detayliRapor)}">
+        Henüz raporlanacak not bulunmamaktadır.
+    </p>
+</div>
+
+<br>
+
+<a href="/">
+    <button>⬅ Ana Sayfa</button>
+</a>
+
+</body>
+</html>
+

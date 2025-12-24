@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Öğretmen Detay</title>
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+
+<h1>👨‍🏫 Öğretmen Detay</h1>
+
+<div th:if="${ogretmen != null}">
+    <h2 th:text="${ogretmen.adSoyad + ' - ' + ogretmen.brans}"></h2>
+</div>
+
+<div class="card">
+    <p>
+        <strong>🎓 Toplam Kredi:</strong>
+        <span th:text="${toplamKredi}"></span>
+    </p>
+
+    <p>
+        <strong>📊 Genel Ortalama:</strong>
+        <span th:text="${ortalama}"></span>
+    </p>
+
+    <p>
+        <strong>Durum:</strong>
+        <span th:text="${ortalama >= 60 ? 'GEÇTİ' : 'KALDI'}"
+              th:class="${ortalama >= 60 ? 'basari' : 'basarisiz'}">
+        </span>
+    </p>
+</div>
+
+
+<h3>Dersler</h3>
+<ul>
+    <li th:each="d : ${dersler}"
+        th:text="${d.ad + ' (' + d.kod + ')'}"></li>
+</ul>
+
+<a href="/ogretmenler">⬅ Öğretmenler</a>
+
+</body>
+</html>

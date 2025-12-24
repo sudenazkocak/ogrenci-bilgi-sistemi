@@ -1,0 +1,123 @@
+/* ===================== */
+/* GENEL AYARLAR */
+/* ===================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+/* ===================== */
+/* BAŞLIKLAR */
+/* ===================== */
+h1 {
+    margin-bottom: 10px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+p {
+    margin: 6px 0;
+}
+
+/* ===================== */
+/* KART YAPI */
+/* ===================== */
+.card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ===================== */
+/* TABLO */
+/* ===================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th {
+    background: #34495e;
+    color: black;
+    padding: 10px;
+    font-weight: 600;
+}
+
+td {
+    padding: 9px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* ===================== */
+/* BUTONLAR */
+/* ===================== */
+button {
+    background: #3498db;
+    color: blue;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===================== */
+/* FORM ELEMANLARI */
+/* ===================== */
+input, select {
+    padding: 6px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin: 4px;
+}
+
+/* ===================== */
+/* DURUM RENKLERİ */
+/* ===================== */
+.basari {
+    color: green;
+    font-weight: bold;
+}
+
+.basarisiz {
+    color: red;
+    font-weight: bold;
+}
+
+/* ===================== */
+/* MENÜ */
+/* ===================== */
+.menu {
+    margin-bottom: 20px;
+}
+
+.menu button {
+    margin-right: 10px;
+}
+

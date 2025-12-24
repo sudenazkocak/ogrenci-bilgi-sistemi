@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Öğretmenler</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>👩‍🏫 Öğretmenler</h1>
+<p>Sistemde kayıtlı öğretmenler ve branşları</p>
+
+<div class="card">
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Ad Soyad</th>
+            <th>Branş</th>
+            <th>İşlemler</th>
+        </tr>
+
+        <tr th:each="o : ${ogretmenler}">
+            <td th:text="${o.id}"></td>
+            <td th:text="${o.adSoyad}"></td>
+            <td th:text="${o.brans}"></td>
+            <td>
+                <a th:href="@{'/ogretmen/' + ${o.id}}">
+                    <button>📚 Dersleri</button>
+                </a>
+
+            
+            </td>
+        </tr>
+    </table>
+</div>
+<div class="card">
+    <table>
+        ...
+    </table>
+</div>
+
+
+<a href="/" style="display:inline-block;margin-top:15px;">⬅ Ana Sayfa</a>
+
+</body>
+</html>
+
+
+
+
